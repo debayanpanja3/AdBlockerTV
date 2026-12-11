@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.AdShield" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:statusBarColor">#0A0F1A</item>
+        <item name="android:navigationBarColor">#0A0F1A</item>
+        <item name="android:windowBackground">@drawable/bg_main</item>
+    </style>
+</resources>

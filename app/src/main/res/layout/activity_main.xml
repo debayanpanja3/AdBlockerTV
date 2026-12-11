@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:orientation="horizontal"
+    android:padding="40dp">
+
+    <!-- LEFT: power button -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="280dp"
+            android:layout_height="280dp"
+            android:clipChildren="false">
+            <View android:id="@+id/ring1" android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="center" android:alpha="0" android:background="@drawable/ring" />
+            <View android:id="@+id/ring2" android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="center" android:alpha="0" android:background="@drawable/ring" />
+            <ImageView
+                android:id="@+id/powerBtn"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                android:background="@drawable/power_off_sel"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="44dp"
+                android:src="@drawable/ic_power" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="PROTECTION OFF"
+            android:textColor="#8FA3BF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/statusSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Press OK to turn on"
+            android:textColor="#5E708C"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- RIGHT: stats -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="24dp"
+        android:layout_weight="1.6"
+        android:orientation="vertical">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AdShield TV" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
+        <TextView android:id="@+id/filterInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Filter: loading…" android:textColor="#5E708C" android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:layout_weight="1" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/valTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DNS REQUESTS" android:textColor="#5E708C" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:layout_weight="1" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/valBlocked" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#00E6AE" android:textSize="30sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BLOCKED" android:textColor="#5E708C" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/valPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textColor="#FFB020" android:textSize="30sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AD SHARE" android:textColor="#5E708C" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="RECENTLY BLOCKED" android:textColor="#5E708C" android:textSize="12sp" android:textStyle="bold" />
+        <LinearLayout
+            android:id="@+id/feed"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="14dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+            <TextView android:id="@+id/btnDns" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:layout_weight="1" android:background="@drawable/btn_bg" android:clickable="true" android:focusable="true" android:gravity="center" android:padding="14dp" android:text="DNS: AdGuard" android:textColor="#FFFFFF" android:textSize="14sp" />
+            <TextView android:id="@+id/btnUpdate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:layout_weight="1" android:background="@drawable/btn_bg" android:clickable="true" android:focusable="true" android:gravity="center" android:padding="14dp" android:text="Update filter list" android:textColor="#FFFFFF" android:textSize="14sp" />
+            <TextView android:id="@+id/btnBoot" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/btn_bg" android:clickable="true" android:focusable="true" android:gravity="center" android:padding="14dp" android:text="Start on boot: OFF" android:textColor="#FFFFFF" android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Blocks ad and tracker domains at DNS level. Ads served from the same servers as the video (most YouTube / streaming video ads) cannot be blocked this way."
+            android:textColor="#5E708C"
+            android:textSize="11sp" />
+    </LinearLayout>
+</LinearLayout>
